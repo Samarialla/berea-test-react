@@ -12,7 +12,6 @@ export const fetchProduct = async (id: number) => {
 };
 
 export const createProduct = async (payload: IProductCreate) => {
-  // Platzi fake API may not persist; simulate by returning payload with id
   const res = await axios.post('/products/', payload);
   return res.data as IProduct;
 };

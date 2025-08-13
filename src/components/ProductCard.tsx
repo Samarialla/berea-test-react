@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function ProductCard({ product, onDelete }: { product: IProduct; onDelete: () => void }) {
   return (
-    <div className="card h-100">
+    <div className="card h-100 shadow-lg bg-body rounded">
       <div className="position-relative">
         <Link to={`/products/${product.id}`}>
           <img src={product.images?.[0]} className="card-img-top product-image" alt={product.title} loading="lazy" />

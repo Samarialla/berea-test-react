@@ -10,12 +10,12 @@ export default function AddProduct({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<IProductCreate>({ mode: "onBlur" });
 
-  const onSubmit = (data: IProductCreate) => {
-    onSave(data);
+  const onSubmit = async(data: IProductCreate) => {
+    await onSave(data);
     reset();
   };
 
@@ -98,16 +98,24 @@ export default function AddProduct({
             <div className="modal-footer">
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-secondary btn-sm"
                 onClick={() => {
                   reset();
                   onClose();
                 }}
               >
-                Cancelar
+                <i className="fa-solid fa-xmark"></i> Cancelar
               </button>
-              <button type="submit" className="btn btn-primary">
-                Guardar
+              <button type="submit" className="btn btn-primary btn-sm">
+                {isSubmitting ? (
+                  <>
+                    <i className="fa-solid fa-spinner fa-spin"></i> Guardando...
+                  </>
+                ) : (
+                  <>
+                    <i className="fa-solid fa-floppy-disk"></i> Guardar
+                  </>
+                )}
               </button>
             </div>
           </form>

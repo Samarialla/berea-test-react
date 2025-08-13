@@ -36,8 +36,8 @@ export default function ProductDetail() {
       >
         <i className="fa-solid fa-arrow-left"></i> Volver
       </button>
-      <div className="row d-flex justify-content-center">
-        <div className="col-md-4">
+      <div className="row d-flex justify-content-center ">
+        <div className="col-md-4 ">
           {product.images && product.images.length > 1 ? (
             <Swiper
               modules={[Navigation, Pagination]}
@@ -51,7 +51,7 @@ export default function ProductDetail() {
                   <img
                     src={img}
                     alt={product.title}
-                    className="img-fluid card-detail"
+                    className="img-fluid card-detail shadow-lg bg-body rounded"
                   />
                 </SwiperSlide>
               ))}
@@ -89,12 +89,12 @@ export default function ProductDetail() {
                   <div className="card h-100">
                     <img
                       src={p.images[0]}
-                      className="card-img-top"
+                      className="card-img-top product-image"
                       alt={p.title}
                       loading="lazy"
                     />
                     <div className="card-body p-2">
-                      <span className="card-title">{p.title}</span>
+                      <span className="card-title"><strong>{p.title}</strong></span>
                     </div>
                   </div>
                 </Link>

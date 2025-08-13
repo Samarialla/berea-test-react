@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { fetchProducts, deleteProductApi } from "../api/products";
+import {
+  fetchProducts,
+  deleteProductApi,
+  createProduct,
+} from "../api/products";
 import { IProduct, IProductCreate } from "../interfaces/interfaces";
 import Spinner from "../components/Spinner";
 import ProductCard from "../components/ProductCard";
@@ -49,9 +53,24 @@ export default function HomePage() {
     }
   };
 
-  const handleSaveProduct = (data: IProductCreate) => {
-    console.log("Guardar producto", { ...data,categoryId : 1});
-    setModalOpen(false);
+  const handleSaveProduct = async (data: IProductCreate) => {
+    console.log("Guardar producto", { ...data, categoryId: 1 });
+    try {
+      await createProduct({
+        ...data,
+        categoryId: 1,
+        images: ["https://placehold.co/600x400"],
+      });
+      setModalOpen(false);
+      toast.success("Producto creado correctamente");
+      queryClient.invalidateQueries({
+        queryKey: ["products"],
+      });
+    } catch (error) {
+      console.error(error);
+      toast.error("Error al guardar");
+    }
+    //setModalOpen(false);
   };
 
   const productsArray = Array.isArray(products) ? products : [];
@@ -64,7 +83,7 @@ export default function HomePage() {
           onClick={() => setModalOpen(true)}
           className="btn btn-outline-primary"
         >
-          Añadir Producto
+          <i className="fa-solid fa-plus"></i> Añadir Producto
         </button>
       </div>
 
